@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numele Firmei – Servicii în Huedin și împrejurimi</title>
+<meta name="description" content="Descriere scurtă a firmei, cu orașul și serviciile principale. Apare în Google.">
+<style>
+:root{--brand:#1f5eff;--ink:#16181d;--muted:#5d6470;--bg:#fff;--soft:#f3f5f8;--line:#e2e6ec}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:72px}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;text-decoration:none;font-size:19px}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero{padding-top:56px;padding-bottom:44px}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.1;max-width:16em}
+.hero p{margin:16px 0 26px;color:var(--muted);max-width:34em;font-size:19px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:44px 0}
+section.soft{background:var(--soft)}
+h2{font-size:28px;margin-bottom:22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:16px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:6px}
+.facts b{display:block;font-size:28px}
+.facts span{color:var(--muted);font-size:15px}
+form{display:grid;gap:12px;max-width:520px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;width:100%}
+textarea{min-height:100px;resize:vertical}
+.note{color:var(--muted);font-size:14px}
+footer{padding:30px 0;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px;background:#fff;border-top:1px solid var(--line);z-index:6}
+.bar a{flex:1;text-align:center}
+@media(min-width:760px){.bar{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#" id="name"></a>
+  <a class="btn" id="callTop" href="#">Sună acum</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <h1 id="headline"></h1>
+  <p id="sub"></p>
+  <div class="row">
+    <a class="btn" id="callHero" href="#">Sună acum</a>
+    <a class="btn ghost" href="#contact">Cere o ofertă</a>
+  </div>
+</div>
+
+<section class="soft"><div class="wrap">
+  <h2>Ce facem</h2>
+  <div class="grid" id="services"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>De ce noi</h2>
+  <div class="facts" id="facts"></div>
+</div></section>
+
+<section class="soft" id="contact"><div class="wrap">
+  <h2>Cere o ofertă</h2>
+  <form id="form">
+    <label>Numele tău<input name="nume" required autocomplete="name"></label>
+    <label>Ce ai nevoie?<select name="serviciu" id="serviceSelect"></select></label>
+    <label>Detalii (localitate, cantitate, data)<textarea name="detalii"></textarea></label>
+    <button class="btn" type="submit">Trimite pe WhatsApp</button>
+    <p class="note">Se deschide WhatsApp cu mesajul gata scris. Îl trimiți tu, nu se salvează nimic pe site.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p id="foot"></p>
+</div></footer>
+
+<div class="bar">
+  <a class="btn" id="callBar" href="#">Sună</a>
+  <a class="btn ghost" id="waBar" href="#">WhatsApp</a>
+</div>
+
+<script>
+// ---- Aici schimbi tot. Restul fișierului nu trebuie atins. ----
+const SITE = {
+  name: "Numele Firmei",
+  city: "Huedin",
+  phone: "0700 000 000",
+  whatsapp: "40700000000",          // format internațional, fără + și fără spații
+  headline: "Servicii de încredere în Huedin și împrejurimi",
+  sub: "O propoziție despre ce faceți și cât de repede răspundeți.",
+  services: [
+    { title: "Serviciul 1", text: "Două rânduri despre ce include." },
+    { title: "Serviciul 2", text: "Două rânduri despre ce include." },
+    { title: "Serviciul 3", text: "Două rânduri despre ce include." }
+  ],
+  facts: [
+    { big: "10+", small: "ani de experiență" },
+    { big: "24h", small: "răspuns la cerere" },
+    { big: "100+", small: "clienți mulțumiți" }
+  ],
+  address: "Strada Exemplu 1, Huedin, Cluj"
+};
+// ---------------------------------------------------------------
+
+const $ = id => document.getElementById(id);
+const tel = "tel:+4" + SITE.phone.replace(/\s/g, "").replace(/^0/, "0");
+document.title = SITE.name + " – " + SITE.city;
+$("name").textContent = SITE.name;
+$("headline").textContent = SITE.headline;
+$("sub").textContent = SITE.sub;
+["callTop","callHero","callBar"].forEach(id => {
+  $(id).href = tel;
+  if (id === "callHero") $(id).textContent = "Sună " + SITE.phone;
+});
+$("waBar").href = "https://wa.me/" + SITE.whatsapp;
+$("services").innerHTML = SITE.services.map(s =>
+  `<div class="card"><h3>${s.title}</h3><p>${s.text}</p></div>`).join("");
+$("facts").innerHTML = SITE.facts.map(f =>
+  `<div><b>${f.big}</b><span>${f.small}</span></div>`).join("");
+$("serviceSelect").innerHTML = SITE.services.map(s =>
+  `<option>${s.title}</option>`).join("") + "<option>Altceva</option>";
+$("foot").textContent = SITE.name + " · " + SITE.address + " · " + SITE.phone;
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const msg = `Bună ziua, sunt ${d.get("nume")}. Mă interesează: ${d.get("serviciu")}.` +
+    (d.get("detalii") ? `\n${d.get("detalii")}` : "");
+  window.open("https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
+});
+</script>
+</body>
+</html>
